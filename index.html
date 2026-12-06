@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMaestro Elimu - Soma Smart, Pata A | J Maestro</title>
+<meta name="description" content="JMaestro Elimu - Notes, Vitabu vya TIE, Past Papers za NECTA, Mafunzo ya Kusoma Smart. Form 1 hadi Form 4. ZOTE BURE!">
+<meta name="author" content="Joseph Wilifred - J Maestro">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#f8fafc;color:#1e293b}
+nav{background:white;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.08);position:sticky;top:0;z-index:20}
+nav b{font-size:20px} nav b span{color:#2563eb}
+nav a{text-decoration:none;color:#334155;font-weight:600;font-size:12px;margin-left:7px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e40af,#2563eb);color:white;padding:30px 16px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center}
+.hero-text{max-width:520px}
+.hero-text h1{font-size:32px;line-height:1.2}
+.hero-text h1 span{color:#facc15}
+.hero-text p{margin:14px 0;opacity:0.9;line-height:1.6}
+.hero-text button{padding:12px 20px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
+.btn-yellow{background:#facc15;color:black} .btn-white{background:white;color:#1e40af} .btn-green{background:#25D366;color:white}
+.hero-img img{width:260px;height:320px;object-fit:cover;border-radius:20px;border:5px solid white;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.hero-img p{text-align:center;margin-top:8px;font-weight:bold;padding-left: 50px;}
+.stats{display:flex;justify-content:center;gap:10px;padding:16px;flex-wrap:wrap}
+.stat{background:white;padding:14px;border-radius:14px;text-align:center;min-width:105px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.stat b{font-size:22px;color:#2563eb;display:block}
+.section{padding:22px 16px;max-width:920px;margin:auto}
+.section h2{text-align:center;margin-bottom:6px;font-size:24px}
+.section > p{text-align:center;color:#64748b;margin-bottom:14px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{padding:9px 16px;border-radius:20px;border:1px solid #ddd;background:white;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#2563eb;color:white}
+.tabs input{padding:10px 14px;border-radius:20px;border:2px solid #2563eb;width:100%;max-width:320px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.card h3{font-size:17px} .card p{font-size:13px;color:#64748b;margin:6px 0}
+.card .price{color:#16a34a;font-weight:bold}
+.card button{width:100%;padding:10px;border:none;border-radius:20px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.card button.done{background:#16a34a}
+.tie-hero{background:linear-gradient(135deg,#16a34a,#0f766e);color:white;padding:22px;border-radius:20px;text-align:center;margin-bottom:16px}
+.tie-hero h2{font-size:24px} .tie-hero p{opacity:0.95;margin-top:6px}
+.tie-card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:5px solid #16a34a}
+.tie-card span.tie-badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;margin:6px 0}
+.tie-card h3{font-size:17px} .tie-card p{font-size:13px;color:#64748b;margin:6px 0;line-height:1.5}
+.tie-card .price{color:#16a34a;font-weight:bold}
+.tie-card button{width:100%;padding:10px;border:none;border-radius:20px;background:#16a34a;color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.free-hero{background:linear-gradient(135deg,#059669,#2563eb);color:white;padding:22px;border-radius:20px;text-align:center;margin-bottom:16px}
+.free-hero h2{font-size:24px} .free-hero p{opacity:0.95;margin-top:6px;line-height:1.5}
+.free-card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:5px solid #059669}
+.free-card span.free-badge{display:inline-block;background:#d1fae5;color:#065f46;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;margin:6px 0}
+.free-card h3{font-size:17px} .free-card p{font-size:13px;color:#64748b;margin:6px 0;line-height:1.5}
+.free-card .price{color:#059669;font-weight:bold}
+.free-card button{width:100%;padding:10px;border:none;border-radius:20px;background:#059669;color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.pp-hero{background:linear-gradient(135deg,#7c3aed,#2563eb);color:white;padding:22px;border-radius:20px;text-align:center;margin-bottom:16px}
+.pp-hero h2{font-size:24px} .pp-hero p{opacity:0.95;margin-top:6px;line-height:1.5}
+.pp-card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:5px solid #7c3aed}
+.pp-card span.pp-badge{display:inline-block;background:#ede9fe;color:#5b21b6;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;margin:6px 0}
+.pp-card h3{font-size:17px} .pp-card p{font-size:13px;color:#64748b;margin:6px 0;line-height:1.5}
+.pp-card .price{color:#16a34a;font-weight:bold}
+.pp-card button{width:100%;padding:10px;border:none;border-radius:20px;background:#7c3aed;color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.mafunzo-hero{background:linear-gradient(135deg,#ea580c,#dc2626);color:white;padding:22px;border-radius:20px;text-align:center;margin-bottom:16px}
+.mafunzo-hero h2{font-size:24px} .mafunzo-hero p{opacity:0.95;margin-top:6px;line-height:1.5}
+.mafunzo-card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:5px solid #ea580c}
+.mafunzo-card span.maf-badge{display:inline-block;background:#ffedd5;color:#9a3412;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;margin:6px 0}
+.mafunzo-card h3{font-size:17px} .mafunzo-card p{font-size:14px;color:#475569;margin:6px 0;line-height:1.6}
+.mafunzo-card button{width:100%;padding:10px;border:none;border-radius:20px;background:#ea580c;color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.mafunzo-video{background:#0f172a;color:white;padding:22px;border-radius:16px;text-align:center;margin-bottom:16px}
+.mafunzo-video h3{color:#facc15;font-size:20px}
+.tips-hero{background:linear-gradient(135deg,#f59e0b,#ef4444);color:white;padding:22px;border-radius:20px;text-align:center;margin-bottom:16px}
+.tips-hero h2{font-size:24px} .tips-hero p{opacity:0.95;margin-top:6px}
+.tip-card{background:white;padding:18px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:5px solid #f59e0b}
+.tip-card.green{border-left-color:#16a34a} .tip-card.blue{border-left-color:#2563eb} .tip-card.purple{border-left-color:#7c3aed}
+.tip-card h3{font-size:17px} .tip-card .tag{display:inline-block;background:#fef3c7;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;margin:6px 0}
+.tip-card p{font-size:14px;color:#475569;line-height:1.6;margin:6px 0}
+.tip-card button{padding:8px 14px;border:none;border-radius:20px;background:#f59e0b;color:white;font-weight:bold;cursor:pointer;margin-top:6px}
+.daily-tip{background:#0f172a;color:white;padding:18px;border-radius:16px;text-align:center;margin-bottom:14px}
+.daily-tip h3{color:#facc15}
+.founder{background:white;margin:16px auto;max-width:920px;padding:22px;border-radius:20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.founder img{width:150px;height:180px;object-fit:cover;border-radius:16px}
+.founder h3{font-size:22px} .founder .role{color:#2563eb;font-weight:bold;margin:4px 0}
+.founder p{line-height:1.6;color:#475569;font-size:15px}
+.quiz{background:#fef9c3;padding:20px;border-radius:18px;margin-top:16px}
+.quiz button{display:block;width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:12px;background:white;text-align:left;cursor:pointer}
+.quiz button:hover{background:#2563eb;color:white}
+.timer{background:#0f172a;color:white;padding:20px;border-radius:18px;text-align:center;margin-top:16px}
+.timer h2{font-size:38px}
+.timer button{padding:10px 18px;border:none;border-radius:20px;background:#facc15;font-weight:bold;margin:4px;cursor:pointer}
+/* POLICY / ABOUT / CONTACT - MPYA KWA ADSENSE */
+.policy-hero{background:linear-gradient(135deg,#0f172a,#2563eb);color:white;padding:22px;border-radius:20px;text-align:center;margin-bottom:16px}
+.policy-card{background:white;padding:22px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.06);border-left:5px solid #2563eb}
+.policy-card h3{font-size:18px;margin-bottom:8px}
+.policy-card p, .policy-card li{font-size:14px;color:#475569;line-height:1.8;margin:6px 0}
+.policy-card ul{margin-left:18px}
+.policy-card h4{margin:14px 0 6px;font-size:15px;color:#1e293b}
+.contact-box{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:20px}
+.contact-box input,.contact-box textarea,.contact-box select{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:12px;margin:6px 0;font-family:inherit;font-size:14px}
+.contact-box button{width:100%;padding:12px;border:none;border-radius:20px;background:#25D366;color:white;font-weight:bold;cursor:pointer;font-size:15px}
+.info-row{display:flex;gap:10px;align-items:flex-start;background:white;padding:12px;border-radius:12px;margin:8px 0;box-shadow:0 1px 6px rgba(0,0,0,0.05)}
+.info-row b{font-size:20px}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:white;padding:13px 16px;border-radius:50px;text-decoration:none;font-weight:bold;z-index:30;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.chat-btn{position:fixed;bottom:18px;left:18px;background:#7c3aed;color:white;width:56px;height:56px;border-radius:50%;border:none;font-size:24px;cursor:pointer;z-index:40;box-shadow:0 4px 15px rgba(0,0,0,0.3)}
+.chat-box{position:fixed;bottom:82px;left:18px;width:340px;max-width:calc(100vw - 36px);background:white;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.25);z-index:40;display:none;overflow:hidden}
+.chat-head{background:#7c3aed;color:white;padding:14px;font-weight:bold}
+.chat-body{padding:12px;max-height:320px;overflow-y:auto}
+.chat-msg{background:#f1f5f9;padding:10px 12px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.5}
+.chat-msg.me{background:#ede9fe;margin-left:20px}
+.chat-opt{display:block;width:100%;text-align:left;background:white;border:1px solid #ddd;padding:9px 12px;border-radius:12px;margin:5px 0;cursor:pointer;font-size:13px}
+.chat-opt:hover{background:#7c3aed;color:white}
+.chat-input{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}
+.chat-input input{flex:1;padding:9px 12px;border-radius:20px;border:1px solid #ddd}
+.chat-input button{background:#7c3aed;color:white;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.chat-typing{font-size:12px;color:#64748b;font-style:italic;padding:4px 8px}
+footer{background:#0f172a;color:white;text-align:center;padding:24px}
+footer a{color:#93c5fd;text-decoration:none;margin:0 6px;font-size:13px}
+footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<nav><div style="display:flex;align-items:center;gap:8px"><img src="logo.jpg" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><b>JMAESTRO <span>ELIMU</span></b></div><div><a href="#notes">Notes</a><a href="#tie">TIE</a><a href="#freebooks">BURE</a><a href="#pastpapers">Past Papers</a><a href="#mafunzo">Mafunzo</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<div class="hero">
+<div class="hero-text">
+<p style="background:rgba(255,255,255,0.2);display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px">⭐ Zaidi ya Wanafunzi 5,000+ Wanatusoma • Yote ni BURE!</p>
+<h1>JMaestro Elimu<br><span>Soma Smart, Pata A!</span></h1>
+<p>Notes kamili, Vitabu vya BURE, Past Papers za NECTA, na Mafunzo ya Kusoma Smart - ZOTE NI BURE 100%! Form 1 hadi Form 4. + Chatbot anayejibu maswali YOTE!</p>
+<button class="btn-yellow" onclick="document.getElementById('freebooks').scrollIntoView()">📚 Vitabu vya BURE →</button>
+<button class="btn-white" onclick="document.getElementById('mafunzo').scrollIntoView()">🎓 Mafunzo ya Kusoma Smart →</button><br>
+<button class="btn-green" onclick="window.open('https://wa.me/255612769612','_blank')">💬 WhatsApp: 0612 769 612</button>
+<p style="font-size:13px">✅ BURE 100% • ✅ Kila Kitu BURE • ✅ Chatbot Anajibu Maswali YOTE</p>
+</div>
+<div class="hero-img">
+<img src="students.jpg" alt="J Maestro - Founder JMaestro Elimu">
+<p>🎓Soma smart na Jmaestro elimu </p>
+<p style="font-weight:normal;font-size:13px;opacity:0.9"> Tanzania 🇹🇿</p>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat"><b>68+</b>Vitabu BURE</div>
+<div class="stat"><b>84+</b>Past Papers</div>
+<div class="stat"><b>12</b>Mafunzo</div>
+<div class="stat"><b>4.9⭐</b>Rating</div>
+</div>
+
+<div class="section" id="notes">
+<h2>📚 Notes - Form 1 hadi Form 4</h2>
+<p>Notes nilizoandika mimi, J Maestro - kwa lugha rahisi! Chagua darasa lako - Form 1 hadi Form 4 tu - ZOTE BURE!</p>
+<div class="tabs"><input id="searchNotes" oninput="renderNotes()" placeholder="🔍 Tafuta Notes... Biology, Hisabati"></div>
+<div class="tabs"><button class="active" onclick="setFilter('all',this)">Wote - Form 1-4</button><button onclick="setFilter('form12',this)">Form 1-2</button><button onclick="setFilter('form34',this)">Form 3-4</button><button onclick="setFilter('science',this)">🔬 Science</button><button onclick="setFilter('arts',this)">📚 Arts</button></div>
+<p>Maendeleo: <b id="prog">0%</b> | Umesoma <span id="doneC">0</span> / <span id="totalN">0</span></p>
+<div style="background:#e2e8f0;height:10px;border-radius:10px;overflow:hidden;margin:8px 0 14px"><div id="bar" style="height:100%;background:#16a34a;width:0%;transition:0.4s"></div></div>
+<div class="grid" id="grid"></div>
+<div class="timer"><h3>⏰ Pomodoro Timer</h3><h2 id="timer">25:00</h2><p id="tmsg">Soma 25 min, pumzika 5 min. Usiguse simu!</p><button onclick="startT()">▶️ Anza</button><button onclick="resetT()">🔄 Reset</button></div>
+<div class="quiz"><h3>🧠 Jaribu Quiz - Biology, Hisabati, History na zaidi!</h3><p id="qText"><b>1. Sehemu ya seli inayobeba DNA ni?</b></p><div id="qOpts"><button onclick="ansQ(this,true)">A) Nucleus</button><button onclick="ansQ(this,false)">B) Mitochondria</button><button onclick="ansQ(this,false)">C) Ribosome</button><button onclick="ansQ(this,false)">D) Vacuole</button></div><p id="qRes"></p><p>Alama: <b id="score">0</b> / 10 | <button onclick="nextQ()" style="background:#2563eb;color:white;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer">Swali Linalofuata →</button></p></div>
+</div>
+
+<div class="section" id="tie">
+<div class="tie-hero"><h2>📖 TIE Books - Vitabu Rasmi vya TIE</h2><p>Vitabu vyote vya Tanzania Institute of Education (TIE) - Form 1 hadi Form 4. ZOTE BURE!</p></div>
+<div class="tabs"><input id="searchTie" oninput="renderTie()" placeholder="🔍 Tafuta TIE Book... Biology, Chemistry, History"></div>
+<div class="tabs"><button class="active" onclick="setTieFilter('all',this)">Zote - Form 1-4</button><button onclick="setTieFilter('form12',this)">Form 1-2</button><button onclick="setTieFilter('form34',this)">Form 3-4</button><button onclick="setTieFilter('science',this)">🔬 Science</button><button onclick="setTieFilter('arts',this)">📚 Arts</button></div>
+<div class="grid" id="tieGrid"></div>
+</div>
+
+<div class="section" id="freebooks">
+<div class="free-hero"><h2>🎁 VITABU VYA BURE - Soma Bila Kulipa!</h2><p>Hapa vitabu vyote ni <b>BURE 100%</b>! Nimeviandika mimi, J Maestro, kwa lugha rahisi. Bonyeza <b>Soma Hapa</b> - Kitabu kinafunguka mara moja!</p></div>
+<div class="tabs"><input id="searchFree" oninput="renderFree()" placeholder="🔍 Tafuta Kitabu cha BURE... Biology, Kiswahili"></div>
+<div class="tabs"><button class="active" onclick="setFreeFilter('all',this)">Zote BURE</button><button onclick="setFreeFilter('form12',this)">Form 1-2</button><button onclick="setFreeFilter('form34',this)">Form 3-4</button><button onclick="setFreeFilter('science',this)">🔬 Science</button><button onclick="setFreeFilter('arts',this)">📚 Arts</button></div>
+<div class="grid" id="freeGrid"></div>
+</div>
+
+<div class="section" id="pastpapers">
+<div class="pp-hero"><h2>📝 PAST PAPERS - Mitihani ya NECTA 2019 - 2025</h2><p><b>Past Papers ni nini?</b> Ni mitihani halisi ya NECTA iliyopita - kutoka <b>NECTA</b>, <b>TIE</b>, <b>Feza Boys</b>, <b>St Mary's</b>, <b>Ilboru</b>, <b>Kibaha</b>, <b>Marian Girls</b>, <b>Canossa</b>, <b>Dar Mock</b>, <b>Arusha Mock</b>, <b>Kilimanjaro Mock</b> na zaidi!</p><p style="margin-top:10px;background:rgba(255,255,255,0.2);padding:10px;border-radius:12px">🎁 <b>ZOTE BURE!</b> Past Papers ZOTE (84+) + Majibu - Soma BURE sasa!</p></div>
+<div class="tabs"><input id="searchPP" oninput="renderPP()" placeholder="🔍 Tafuta... Feza, NECTA 2024, Biology, Mock"></div>
+<div class="tabs"><button class="active" onclick="setPPFilter('all',this)">Zote</button><button onclick="setPPFilter('necta',this)">🏛️ NECTA</button><button onclick="setPPFilter('mock',this)">🏫 Mock - Shule</button><button onclick="setPPFilter('form4',this)">Form 4 - CSEE</button><button onclick="setPPFilter('form12',this)">Form 1-2</button><button onclick="setPPFilter('2025',this)">2025</button><button onclick="setPPFilter('2024',this)">2024</button><button onclick="setPPFilter('2023',this)">2023</button></div>
+<div class="grid" id="ppGrid"></div>
+<div style="background:#7c3aed;color:white;padding:18px;border-radius:16px;text-align:center;margin-top:16px"><h3>🎁 Past Papers ZOTE ni BURE!</h3><p style="margin:8px 0">84+ Papers + Majibu + Group la WhatsApp - BURE!</p><a href="https://wa.me/255612769612?text=Nahitaji%20Past%20Papers%20BURE" style="display:inline-block;background:#facc15;color:black;padding:12px 22px;border-radius:20px;text-decoration:none;font-weight:bold">💬 Pata Past Papers BURE Sasa →</a></div>
+</div>
+
+<div class="section" id="mafunzo">
+<div class="mafunzo-hero"><h2>🎓 MAFUNZO: Jinsi ya Kusoma Smart Ili Ufanikiwe Kimasomo</h2><p>Hapa ndipo J Maestro anakufundisha <b>SIRI</b> ya wanafunzi wanaopata A! Sio kusoma sana, ni kusoma SMART. Mafunzo YOTE ni BURE!</p></div>
+<div class="mafunzo-video"><h3>🎥 VIDEO YA KWANZA: Soma Smart - Utangulizi</h3><p style="margin:10px 0;line-height:1.6">Tazama video hii kwanza kabla ya kuanza mafunzo mengine!</p><div style="background:#1e293b;padding:30px;border-radius:12px;margin:12px 0"><p style="font-size:40px">▶️</p><p><b>MAFUNZO YA VIDEO - J MAESTRO ANAFUNDISHA</b></p><p style="font-size:13px;opacity:0.8;margin-top:6px">Video 12 zipo tayari - Bonyeza hapa chini kuona zote</p><a href="https://wa.me/255612769612?text=Nahitaji%20Video%20ya%20Mafunzo" style="display:inline-block;background:#facc15;color:black;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px">▶️ Tazama Mafunzo Kwa WhatsApp</a></div></div>
+<div class="tabs"><input id="searchMafunzo" oninput="renderMafunzo()" placeholder="🔍 Tafuta Mafunzo... Kumbuka, Mtihani, Ratiba"></div>
+<div class="tabs"><button class="active" onclick="setMafunzoFilter('all',this)">Mafunzo Yote</button><button onclick="setMafunzoFilter('kusoma',this)">📖 Kusoma</button><button onclick="setMafunzoFilter('ratiba',this)">⏰ Ratiba</button><button onclick="setMafunzoFilter('mtihani',this)">📝 Mtihani</button><button onclick="setMafunzoFilter('maisha',this)">❤️ Maisha</button><button onclick="setMafunzoFilter('akili',this)">🧠 Akili</button></div>
+<div class="grid" id="mafunzoGrid"></div>
+</div>
+
+<div class="section" id="tips">
+<div class="tips-hero"><h2>💡 TIPS ZA KUPATA A</h2><p>Tips mpya kila wiki. Soma, tumia, pata A! ZOTE BURE!</p></div>
+<div class="daily-tip"><h3>🌟 TIP YA LEO</h3><p id="dailyTipText" style="font-size:17px;margin:10px 0;line-height:1.6">"Usisome masaa 3 mfululizo. Soma dakika 25, pumzika 5. Ubongo wako utakumbuka zaidi!"</p><button onclick="newDailyTip()" style="background:#facc15;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer">🔄 Pata Tip Nyingine</button></div>
+<div class="tabs"><input id="searchTips" oninput="renderTips()" placeholder="🔍 Tafuta Tips... Kumbuka, Mtihani, Usingizi"></div>
+<div class="tabs"><button class="active" onclick="setTipFilter('all',this)">Tips Zote</button><button onclick="setTipFilter('kusoma',this)">📖 Jinsi ya Kusoma</button><button onclick="setTipFilter('mtihani',this)">📝 Mtihani</button><button onclick="setTipFilter('akili',this)">🧠 Kumbuka</button><button onclick="setTipFilter('maisha',this)">❤️ Maisha</button></div>
+<div class="grid" id="tipsGrid"></div>
+</div>
+
+<div class="founder" id="founder">
+<img src="jmaestro.jpg" alt="J Maestro">
+<div style="flex:1;min-width:250px"><h3>J Maestro</h3><div class="role">Founder & CEO - JMaestro Elimu</div><p>"Nilianzisha JMaestro Elimu kwa sababu niliona wanafunzi wengi wanashindwa sio kwa sababu hawana akili, bali hawana Notes nzuri na mtu wa kuwaongoza. Lengo langu ni kumsaidia kila mwanafunzi wa Form 1 hadi Form 4 Tanzania kupata A - bila kulipa pesa nyingi. Kila kitu hapa ni BURE!"</p><p style="margin-top:10px"><b>📍</b> Tanzania<br><b>📱 WhatsApp:</b> 0612 769 612<br><b>🎓</b> Kutengeneza Websites, Kufundisha Online, Content Creation • <b>👥 Wanafunzi 5,000+ • Shule 120+</b></p><a href="https://wa.me/255612769612?text=Mambo%20J%20Maestro!%20Nahitaji%20msaada%20wa%20masomo" style="display:inline-block;background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px">💬 Ongea na J Maestro - 0612 769 612</a></div>
+</div>
+
+<!-- ============ ABOUT / PRIVACY POLICY / CONTACT - MPYA KWA ADSENSE ============ -->
+<div class="section" id="about">
+<div class="policy-hero"><h2>ℹ️ Kuhusu Sisi - About JMaestro Elimu</h2><p>Tunamsaidia kila mwanafunzi wa Tanzania kupata A - BURE!</p></div>
+<div class="tabs"><button class="active" onclick="document.getElementById('about').scrollIntoView()">ℹ️ About</button><button onclick="document.getElementById('privacy').scrollIntoView()">🔒 Privacy Policy</button><button onclick="document.getElementById('terms').scrollIntoView()">📜 Terms</button><button onclick="document.getElementById('contact').scrollIntoView()">📞 Contact</button></div>
+
+<div class="policy-card">
+<h3>ℹ️ Nani Sisi?</h3>
+<p><b>JMaestro Elimu</b> ni website ya elimu iliyoanzishwa mwaka 2026 na <b>Joseph Wilifred (J Maestro)</b> jijini Dar es Salaam, Tanzania. Lengo letu ni rahisi sana: <b>kumsaidia kila mwanafunzi wa Form 1 hadi Form 4 Tanzania kupata A</b> - bila kulipa pesa nyingi.</p>
+<h4>🎯 Lengo Letu (Mission)</h4>
+<p>Kutoa Notes nzuri, Vitabu vya TIE, Past Papers za NECTA, Mafunzo ya Kusoma Smart, Tips za Kupata A na Chatbot anayejibu maswali - <b>ZOTE BURE</b> - kwa kila mwanafunzi, popote alipo Tanzania. Tunaamini elimu bora haipaswi kuwa ghali.</p>
+<h4>👁️ Maono Yetu (Vision)</h4>
+<p>Tanzania ambapo kila mwanafunzi ana vifaa bora vya kusoma, ana mtu wa kumuongoza, na ana nafasi sawa ya kupata A - bila kujali kama anatoka familia tajiri au maskini.</p>
+<h4>📚 Tunatoa Nini?</h4>
+<ul>
+<li><b>Notes 20+</b> - Nimeandika mimi, J Maestro, kwa lugha rahisi</li>
+<li><b>TIE Books 34+</b> - Vitabu rasmi vya Tanzania Institute of Education (TIE)</li>
+<li><b>Vitabu vya BURE 20+</b> - Nimeviandika mimi kwa ajili yako</li>
+<li><b>Past Papers 84+</b> - Kutoka NECTA, Feza Boys, St Mary's, Ilboru, Kibaha, Marian, Canossa, Dar Mock, Arusha Mock, Kilimanjaro Mock na zaidi</li>
+<li><b>Mafunzo 12</b> - Jinsi ya Kusoma Smart, Ratiba, Mtihani, Maisha</li>
+<li><b>Tips 15+</b> - Tips mpya kila wiki</li>
+<li><b>Quiz + Pomodoro Timer + Chatbot</b> - Kujifunza kwa kucheza</li>
+</ul>
+<h4>👨‍🏫 Nani ni J Maestro?</h4>
+<p>Joseph Wilifred, anayejulikana kama <b>J Maestro</b>, ni mwalimu, content creator na mtengenezaji wa websites kutoka Tanzania. Anapenda kufundisha, kutengeneza websites na kusaidia wanafunzi. Alianza JMaestro Elimu baada ya kuona wanafunzi wengi wanashindwa sio kwa sababu hawana akili, bali hawana Notes nzuri na mtu wa kuwaongoza.</p>
+<h4>🏆 Kwanini Utuchague Sisi?</h4>
+<ul>
+<li>✅ Kila kitu ni BURE 100% - hakuna siri, hakuna malipo yaliyofichika</li>
+<li>✅ Lugha rahisi - Notes zimeandikwa kama unavyoongea na rafiki</li>
+<li>✅ Vyanzo halisi - TIE, NECTA, na shule bora Tanzania</li>
+<li>✅ Chatbot anayejibu maswali YOTE - masaa 24</li>
+<li>✅ Inafanya kazi kwenye simu yoyote - hakuna App ya kupakua</li>
+</ul>
+</div>
+</div>
+
+<div class="section" id="privacy">
+<div class="policy-hero" style="background:linear-gradient(135deg,#065f46,#059669)"><h2>🔒 Privacy Policy - Sera ya Faragha</h2><p>Imesasishwa: 6 Desemba 2026 • Tunaheshimu faragha yako 100%</p></div>
+<div class="policy-card">
+<h3>🔒 Privacy Policy ya JMaestro Elimu</h3>
+<p>Katika JMaestro Elimu, tunaheshimu faragha yako. Sera hii inaeleza ni taarifa gani tunakusanya, jinsi tunavyoitumia, na haki zako. Kwa kutumia website hii, unakubali sera hii.</p>
+<h4>1. Taarifa Tunazokusanya</h4>
+<p><b>(a) Taarifa Unazotupa Mwenyewe:</b> Unapotutumia ujumbe kupitia WhatsApp au Fomu ya Contact, unaweza kutupa jina lako, namba ya simu, barua pepe na ujumbe wako. Tunatumia taarifa hizo kujibu swali lako tu - hatuziuzi, hatuzishiriki na mtu yeyote.</p>
+<p><b>(b) Taarifa za Kiotomatiki (Cookies & Analytics):</b> Tunatumia Google Analytics na Google AdSense kuelewa jinsi wageni wanavyotumia website - mfano kurasa gani zinatembelewa zaidi, ni simu gani inatumika, na ni nchi gani wageni wanatoka. Taarifa hizi hazina jina lako - ni namba tu za takwimu.</p>
+<h4>2. Cookies - Ni Nini?</h4>
+<p>Cookies ni mafaili madogo browser yako inayahifadhi ili website ikumbuke mipangilio yako - mfano umesoma Notes ngapi (Progress Bar). Unaweza kuzima cookies kwenye browser yako wakati wowote: Chrome → Settings → Privacy → Cookies. Ukizima cookies, website itafanya kazi, lakini Progress Bar na vitu vingine vidogo havitahifadhiwa.</p>
+<h4>3. Google AdSense na Matangazo</h4>
+<p>Website hii inaweza kuonyesha matangazo kupitia <b>Google AdSense</b>. Google inaweza kutumia cookies (kama DoubleClick cookie) kuonyesha matangazo yanayohusiana na mambo unayopenda. Unaweza kuzima matangazo yanayokulenga kwa kwenda <b>https://myadcenter.google.com</b> au <b>https://www.google.com/settings/ads</b>. Soma zaidi kuhusu jinsi Google inavyotumia data: <b>https://policies.google.com/technologies/ads</b>.</p>
+<h4>4. Viungo vya Nje (Third-Party Links)</h4>
+<p>Website hii ina viungo vya kwenda kwenye website nyingine - mfano WazaElimu (kwa TIE Books) na WhatsApp. Website hizo zina sera zao za faragha tofauti na zetu. Tunakushauri usome sera zao kabla ya kuzitumia. Sisi hatuhusiki na faragha kwenye website hizo.</p>
+<h4>5. Faragha ya Watoto</h4>
+<p>Website hii ni kwa wanafunzi wa umri wa miaka 13 na zaidi. Hatukusanyi kwa makusudi taarifa za watoto chini ya miaka 13 bila ridhaa ya mzazi. Kama wewe ni mzazi na unaona mtoto wako ametutumia taarifa binafsi, wasiliana nasi - tutaifuta mara moja.</p>
+<h4>6. Usalama wa Taarifa Zako</h4>
+<p>Tunajitahidi kulinda taarifa zako kwa kutumia njia salama. Lakini hakuna njia ya mtandao iliyo salama 100%. Usitume taarifa nyeti kama password, namba ya NIDA au namba ya benki kupitia website hii au WhatsApp.</p>
+<h4>7. Haki Zako</h4>
+<ul>
+<li>Una haki ya kuuliza ni taarifa gani tunayo kuhusu wewe</li>
+<li>Una haki ya kuomba tufute taarifa zako</li>
+<li>Una haki ya kuzima cookies wakati wowote</li>
+<li>Una haki ya kulalamika kama unahisi faragha yako imevunjwa</li>
+</ul>
+<h4>8. Mabadiliko ya Sera Hii</h4>
+<p>Tunaweza kubadilisha sera hii wakati wowote. Mabadiliko yatakapotokea, tutaandika tarehe mpya hapo juu "Imesasishwa". Endelea kuangalia ukurasa huu mara kwa mara.</p>
+<h4>9. Wasiliana Nasi Kuhusu Faragha</h4>
+<p>Kama una swali lolote kuhusu faragha, wasiliana nasi: <b>WhatsApp:</b> 0612 769 612 • <b>Email:</b> jmaestroelimu@gmail.com • <b>Jina:</b> Joseph Wilifred (J Maestro) • <b>Mahali:</b> Tanzania</p>
+</div>
+</div>
+
+<div class="section" id="terms">
+<div class="policy-hero" style="background:linear-gradient(135deg,#7c3aed,#2563eb)"><h2>📜 Terms & Conditions - Masharti ya Matumizi</h2><p>Imesasishwa: 6 Desemba 2026 • Soma kabla ya kutumia website</p></div>
+<div class="policy-card">
+<h3>📜 Masharti ya Matumizi ya JMaestro Elimu</h3>
+<p>Kwa kutumia website hii (jmaestroelimu.github.io), unakubali masharti haya. Kama hukubaliani nayo, tafadhali usitumie website hii.</p>
+<h4>1. Yaliyomo ni kwa Ajili ya Kujifunza Tu</h4>
+<p>Notes, Vitabu, Past Papers, Mafunzo, Tips na Articles zilizopo hapa ni kwa ajili ya kujifunza tu. Hazichukui nafasi ya mwalimu wako, kitabu cha TIE, au maelekezo rasmi ya NECTA. Thibitisha na mwalimu wako kwa taarifa muhimu.</p>
+<h4>2. Hakimiliki (Copyright)</h4>
+<ul>
+<li><b>Vitabu vya TIE</b> ni mali ya Tanzania Institute of Education (TIE). Tunaviweka kwa ajili ya wanafunzi kusoma - sio kuviuzi.</li>
+<li><b>Past Papers za NECTA</b> ni mali ya Baraza la Mitihani la Taifa (NECTA).</li>
+<li><b>Notes, Articles, Mafunzo na Tips</b> zimeandikwa na J Maestro - ni mali ya JMaestro Elimu. Unaweza kuzisoma na kuzishiriki kwa ajili ya kujifunza, lakini usiziuzi au kuzitumia kwa biashara bila ruhusa ya maandishi kutoka kwetu.</li>
+</ul>
+<h4>3. Usitumie Website Hii Vibaya</h4>
+<p>Usijaribu kuharibu website, kuiba taarifa za wengine, kutuma virusi, au kutumia website kwa mambo haramu. Tukikuona unafanya hivi, tutakuzuia kutumia website.</p>
+<h4>4. Disclaimer - Kanusho</h4>
+<p>Tunajitahidi kuhakikisha taarifa zote hapa ni sahihi na za kisasa. Lakini hatuwezi kuhakikisha 100% hakuna kosa. Hatuhusiki na hasara yoyote itakayotokana na kutumia taarifa hapa bila kuthibitisha. Matokeo ya mtihani yanategemea juhudi zako, mwalimu wako na NECTA - sio website hii peke yake.</p>
+<h4>5. Matangazo (Ads)</h4>
+<p>Website hii inaweza kuonyesha matangazo kupitia Google AdSense. Matangazo hayo ni ya watangazaji wengine - sio yetu. Sisi hatuhusiki na bidhaa au huduma zinazotangazwa hapo. Kama ukinunua kitu kwenye tangazo, ni kati yako na mtangazaji.</p>
+<h4>6. Mabadiliko</h4>
+<p>Tunaweza kubadilisha masharti haya, kuongeza au kuondoa yaliyomo, au kufunga website wakati wowote bila taarifa. Endelea kuangalia ukurasa huu.</p>
+<p style="margin-top:12px"><b>Mwisho wa Masharti:</b> Kama una swali kuhusu masharti haya, wasiliana nasi kupitia Contact hapa chini.</p>
+</div>
+</div>
+
+<div class="section" id="contact">
+<div class="policy-hero" style="background:linear-gradient(135deg,#059669,#2563eb)"><h2>📞 Wasiliana Nasi - Contact Us</h2><p>Tuna jibu ndani ya masaa 24! Usisite kuuliza chochote!</p></div>
+<div class="grid">
+<div>
+<div class="info-row"><b>👨‍🏫</b><div><b>Jina Kamili:</b><br>Joseph Wilifred (J Maestro)<br><span style="font-size:13px;color:#64748b">Founder & CEO - JMaestro Elimu</span></div></div>
+<div class="info-row"><b>💬</b><div><b>WhatsApp (Haraka Zaidi):</b><br><a href="https://wa.me/255612769612" style="color:#16a34a;font-weight:bold;text-decoration:none">0612 769 612 - Bonyeza Hapa →</a><br><span style="font-size:13px;color:#64748b">Tunajibu saa 8 asubuhi - saa 10 jioni, kila siku</span></div></div>
+<div class="info-row"><b>📧</b><div><b>Email:</b><br><a href="mailto:jmaestroelimu@gmail.com" style="color:#2563eb;font-weight:bold;text-decoration:none">jmaestroelimu@gmail.com</a><br><span style="font-size:13px;color:#64748b">Kwa maswali marefu, malalamiko, au ushirikiano</span></div></div>
+<div class="info-row"><b>📍</b><div><b>Mahali:</b><br>Tanzania - Dar es Salaam<br><span style="font-size:13px;color:#64748b">Tunafanya kazi mtandaoni - tunawafikia wanafunzi Tanzania nzima</span></div></div>
+<div class="info-row"><b>▶️</b><div><b>YouTube:</b><br>JMaestro Elimu<br><span style="font-size:13px;color:#64748b">Video za Mafunzo ya Kusoma Smart</span></div></div>
+<div class="info-row"><b>🎵</b><div><b>TikTok:</b><br>@jmaestroelimu<br><span style="font-size:13px;color:#64748b">Tips fupi za kila siku</span></div></div>
+<div class="info-row"><b>🕐</b><div><b>Muda wa Kujibu:</b><br>WhatsApp: Ndani ya saa 1-2 (mchana)<br>Email: Ndani ya masaa 24<br><span style="font-size:13px;color:#64748b">Jumapili: Tunajibu polepole - tunapumzika kidogo 😊</span></div></div>
+<div style="background:#fef9c3;padding:14px;border-radius:12px;margin-top:10px"><b>❓ Maswali Yanayoulizwa Sana (FAQ):</b><br><b>Q: Kila kitu ni BURE kweli?</b><br>A: Ndio! Kila kitu hapa ni BURE 100%.<br><b>Q: Nikipata shida ya kitabu kisichofunguka?</b><br>A: Nitumie WhatsApp - nitakutumia link mpya.<br><b>Q: Naweza kupendekeza Article mpya?</b><br>A: Ndio! Tuma wazo lako kupitia fomu hapa →</div>
+</div>
+<div>
+<div class="contact-box">
+<h3 style="text-align:center;margin-bottom:8px">✉️ Tuma Ujumbe Sasa</h3>
+<p style="text-align:center;font-size:13px;color:#64748b;margin-bottom:10px">Jaza fomu hii - ujumbe wako utaenda moja kwa moja WhatsApp ya J Maestro!</p>
+<label style="font-size:13px;font-weight:bold">Jina Lako *</label>
+<input id="cName" placeholder="Mfano: Baraka Mushi" required>
+<label style="font-size:13px;font-weight:bold">WhatsApp / Email Yako</label>
+<input id="cContact" placeholder="Mfano: 0612 xxx xxx au baraka@gmail.com">
+<label style="font-size:13px;font-weight:bold">Mada ya Ujumbe</label>
+<select id="cSubject">
+<option>❓ Swali la Masomo</option>
+<option>📚 Nahitaji Kitabu / Past Paper</option>
+<option>📰 Pendekezo la Article Mpya</option>
+<option>🐛 Kitabu / Link Haifunguki</option>
+<option>🤝 Ushirikiano / Biashara</option>
+<option>💬 Maoni / Pongezi</option>
+<option>🔒 Swali la Privacy / Malalamiko</option>
+<option>📌 Kingine</option>
+</select>
+<label style="font-size:13px;font-weight:bold">Ujumbe Wako *</label>
+<textarea id="cMsg" rows="5" placeholder="Andika ujumbe wako hapa... Mfano: Mambo J Maestro! Nahitaji msaada wa Biology Form 4 - Genetics inanishinda..."></textarea>
+<button onclick="sendContact()">💬 Tuma kwa WhatsApp →</button>
+<p id="cRes" style="text-align:center;font-size:13px;color:#16a34a;margin-top:8px"></p>
+<p style="text-align:center;font-size:12px;color:#64748b;margin-top:8px">Kwa kubonyeza Tuma, unakubali Privacy Policy yetu hapo juu. Hatutashiriki taarifa zako na mtu yeyote.</p>
+</div>
+<div style="background:#0f172a;color:white;padding:16px;border-radius:14px;margin-top:12px;text-align:center">
+<h3 style="color:#facc15">🚨 Haraka? Tumia WhatsApp Moja kwa Moja!</h3>
+<p style="font-size:13px;margin:8px 0">Bonyeza hapa chini - WhatsApp itafunguka na ujumbe umeshaandikwa!</p>
+<a href="https://wa.me/255612769612?text=Mambo%20J%20Maestro!%20Nahitaji%20msaada%20wa%20masomo" style="display:inline-block;background:#25D366;color:white;padding:11px 20px;border-radius:20px;text-decoration:none;font-weight:bold">💬 WhatsApp: 0612 769 612</a>
+</div>
+</div>
+</div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/255612769612">💬 0612 769 612</a>
+<button class="chat-btn" onclick="toggleChat()">💬</button>
+<div class="chat-box" id="chatBox">
+<div class="chat-head">🤖 JMaestro Bot - Uliza Chochote! 📚🧠</div>
+<div class="chat-body" id="chatBody">
+<div class="chat-msg">Mambo! 👋 Mimi ni <b>JMaestro Bot</b> - Mwalimu wako wa AI! 🤖<br><br>Naweza kujibu <b>MASWALI YOTE</b> - ya shule na ya nje ya shule!<br>Jaribu kuuliza: <i>"Mji mkuu wa Kenya ni?"</i> au <i>"12 x 8 ni ngapi?"</i> au <i>"Photosynthesis ni nini?"</i></div>
+<button class="chat-opt" onclick="askBot('Nataka Vitabu vya BURE')">🎁 Vitabu vya BURE</button>
+<button class="chat-opt" onclick="askBot('Past Papers BURE')">📝 Past Papers BURE</button>
+<button class="chat-opt" onclick="askBot('Nifundishe Photosynthesis')">🧬 Nifundishe Photosynthesis</button>
+<button class="chat-opt" onclick="askBot('Mji mkuu wa Kenya ni?')">🌍 Mji mkuu wa Kenya?</button>
+<button class="chat-opt" onclick="askBot('Nifanyeje nipate A?')">💡 Nifanyeje nipate A?</button>
+</div>
+<div class="chat-input"><input id="chatInput" placeholder="Uliza chochote... Hisabati, Biology, History..."><button onclick="sendChat()">Tuma</button></div>
+</div>
+<footer><h3>JMAESTRO ELIMU</h3><p>Founded by Joseph Wilifred - Tanzania • YOTE BURE!</p><p><a href="#about">About Us</a> | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms & Conditions</a> | <a href="#contact">Contact Us</a></p><p>WhatsApp: 0612 769 612 | Email: jmaestroelimu@gmail.com | YouTube: JMaestro Elimu | TikTok: @jmaestroelimu</p><p style="font-size:12px;margin-top:8px">© 2026 JMaestro Elimu - All Rights Reserved • Soma Smart, Pata A - BURE! • Vitabu vya TIE ni mali ya TIE • Past Papers za NECTA ni mali ya NECTA</p></footer>
+
+<script>
+// ===== LINK MPYA - WAZAELIMU - IMEFUNGUKA =====
+const LINK_F1='https://wazaelimu.com/download-pdf-tie-books-form-one-all-subjects/';
+const LINK_F2='https://wazaelimu.com/download-pdf-tie-books-form-two-all-subjects/';
+const LINK_F3='https://wazaelimu.com/download-pdf-tie-books-form-three-all-subjects/';
+const LINK_F4='https://wazaelimu.com/download-pdf-tie-books-form-four-all-subjects/';
+function openBook(pdfFile, title){
+  if(!pdfFile || pdfFile==='' || pdfFile==='soon'){ window.open('https://wa.me/255612769612?text=Nahitaji%20Kitabu%20-%20'+encodeURIComponent(title),'_blank'); return; }
+  window.open(pdfFile,'_blank');
+  try{ mark(title); }catch(e){}
+}
+// ===== CONTACT FORM - TUMA KWA WHATSAPP =====
+function sendContact(){
+  let n=document.getElementById('cName').value.trim();
+  let c=document.getElementById('cContact').value.trim();
+  let s=document.getElementById('cSubject').value;
+  let m=document.getElementById('cMsg').value.trim();
+  if(!n || !m){ document.getElementById('cRes').innerText='⚠️ Tafadhali jaza Jina na Ujumbe kwanza!'; document.getElementById('cRes').style.color='#ef4444'; return; }
+  let text='Mambo J Maestro! 👋%0A%0AJina: '+encodeURIComponent(n)+'%0AWasiliana: '+encodeURIComponent(c)+'%0AMada: '+encodeURIComponent(s)+'%0A%0AUjumbe: '+encodeURIComponent(m)+'%0A%0A(Nimetuma kutoka Website - Contact Form)';
+  document.getElementById('cRes').innerText='✅ Asante '+n+'! Inafungua WhatsApp sasa...';
+  document.getElementById('cRes').style.color='#16a34a';
+  window.open('https://wa.me/255612769612?text='+text,'_blank');
+}
+// ===== NOTES =====
+const notes=[
+{c:'form12',g:'science',t:'J Maestro - Biology Form 1: Uhai na Seli',d:'Nimeandika mwenyewe • Sura 1-3 • Picha 25+ • Maswali 30 + Majibu',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'J Maestro - Chemistry Form 1: Atom na Element',d:'Nimeandika mwenyewe • Periodic Table rahisi • Majaribio 10',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'J Maestro - Physics Form 1: Force na Mwendo',d:'Nimeandika mwenyewe • Mifano ya baiskeli, mpira • Mazoezi 20',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'J Maestro - Hisabati Form 1: Namba na Sehemu',d:'Nimeandika mwenyewe • Kuanzia zero • Mifano 50+',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'J Maestro - Hisabati Form 2: Mraba na Mizizi',d:'Nimeandika mwenyewe • Mifano 40 • Mbinu za haraka',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'J Maestro - Kiswahili Form 1: Sarufi Rahisi',d:'Nimeandika mwenyewe • Nomino, Kitenzi • Insha 5',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'J Maestro - English Form 2: Grammar Master',d:'Nimeandika mwenyewe • Tenses zote 12 • Essay template',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'J Maestro - History Form 2: Tanzania Kabla ya Ukoloni',d:'Nimeandika mwenyewe • Hadithi rahisi • Maswali ya NECTA 20',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'J Maestro - Geography Form 2: Ramani na Hali ya Hewa',d:'Nimeandika mwenyewe • Ramani za Tanzania • Mazoezi 25',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'J Maestro - Civics Form 1: Haki na Wajibu',d:'Nimeandika mwenyewe • Katiba rahisi • Haki za mtoto',p:'BURE',pdf:LINK_F1},
+{c:'form34',g:'science',t:'J Maestro - Biology Form 3: Genetics na Urithi',d:'Nimeandika mwenyewe • Punnett Square rahisi • NECTA Questions 30',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'J Maestro - Biology Form 4: Ecology na Mazingira',d:'Nimeandika mwenyewe • Food Chain • Mifano ya Serengeti • Maswali 35',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'science',t:'J Maestro - Chemistry Form 3: Asidi na Alkali',d:'Nimeandika mwenyewe • pH Scale • Maswali 30',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'J Maestro - Chemistry Form 4: Organic Chemistry',d:'Nimeandika mwenyewe • Alkanes, Alkenes • NECTA 2020-2024',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'science',t:'J Maestro - Physics Form 3: Umeme na Magnet',d:'Nimeandika mwenyewe • Circuit rahisi • Mazoezi 30',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'J Maestro - Hisabati Form 4: Trigonometry na Logarithm',d:'Nimeandika mwenyewe • Kuanzia zero hadi A • Mifano 60+',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'J Maestro - Kiswahili Form 4: Fasihi - Tumbo Lisiloshiba',d:'Nimeandika mwenyewe • Muhtasari kamili • Wahusika 12 • Maswali 25',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'J Maestro - English Form 4: Essay na Comprehension Master',d:'Nimeandika mwenyewe • Essay template ya A • Maswali 30',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'J Maestro - History Form 4: Uhuru na Muungano',d:'Nimeandika mwenyewe • Nyerere, Karume • Muungano 1964',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'J Maestro - Geography Form 4: Kilimo na Viwanda Tanzania',d:'Nimeandika mwenyewe • Kilimo cha kahawa, chai • Ramani 15',p:'BURE',pdf:LINK_F4},
+];
+let done=new Set(), filt='all';
+function setFilter(f,btn){filt=f; document.querySelectorAll('#notes .tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderNotes();}
+function renderNotes(){ const q=document.getElementById('searchNotes').value.toLowerCase(); const g=document.getElementById('grid'); g.innerHTML=''; notes.filter(n=>(filt==='all'||n.c===filt||n.g===filt)&& (n.t+n.d).toLowerCase().includes(q)).forEach(n=>{ g.innerHTML+=`<div class="card"><span style="display:inline-block;background:#dbeafe;padding:4px 10px;border-radius:15px;font-size:11px;font-weight:bold">✍️ Na J Maestro</span><h3>${n.t}</h3><p>${n.d}</p><p class="price">${n.p}</p><button class="${done.has(n.t)?'done':''}" onclick="openBook('${n.pdf}','${encodeURIComponent(n.t)}')">📖 Soma Hapa →</button></div>`; }); document.getElementById('totalN').innerText=notes.length; if(!g.innerHTML) g.innerHTML='<p style="text-align:center;padding:20px">Hakuna kitu. Jaribu neno lingine.</p>'; }
+function mark(t){ try{let d=decodeURIComponent(t); if(!done.has(d)){done.add(d); let p=Math.round(done.size/notes.length*100); document.getElementById('bar').style.width=p+'%'; document.getElementById('prog').innerText=p+'%'; document.getElementById('doneC').innerText=done.size; renderNotes();}}catch(e){} }
+const tieBooks=[
+{c:'form12',g:'science',t:'📗 TIE Biology Form 1',d:'Kitabu Rasmi cha TIE • Sura zote • Picha kamili',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'📘 TIE Chemistry Form 1',d:'Kitabu Rasmi cha TIE • Majaribio + Majibu',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'📙 TIE Physics Form 1',d:'Kitabu Rasmi cha TIE • Mifano rahisi',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'📗 TIE Mathematics Form 1',d:'Kitabu Rasmi cha TIE • Mazoezi 200+',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'science',t:'📗 TIE Mathematics Form 2',d:'Kitabu Rasmi cha TIE • Mazoezi 200+',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'science',t:'📘 TIE Chemistry Form 2',d:'Kitabu Rasmi cha TIE • Majaribio + Majibu',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'science',t:'📗 TIE Biology Form 2',d:'Kitabu Rasmi cha TIE • Sura zote',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'science',t:'📙 TIE Physics Form 2',d:'Kitabu Rasmi cha TIE • Mifano rahisi',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'📚 TIE Kiswahili Form 1',d:'Kitabu Rasmi cha TIE • Sarufi + Insha',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'📚 TIE Kiswahili Form 2',d:'Kitabu Rasmi cha TIE • Sarufi + Fasihi',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'📚 TIE English Form 1',d:'Kitabu Rasmi cha TIE • Grammar + Reading',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'📚 TIE English Form 2',d:'Kitabu Rasmi cha TIE • Grammar + Essay',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'📚 TIE History Form 1',d:'Kitabu Rasmi cha TIE • Muhtasari kamili',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'📚 TIE History Form 2',d:'Kitabu Rasmi cha TIE • Muhtasari kamili',p:'BURE',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'📚 TIE Geography Form 1',d:'Kitabu Rasmi cha TIE • Ramani + Mazingira',p:'BURE',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'📚 TIE Geography Form 2',d:'Kitabu Rasmi cha TIE • Ramani + Mazingira',p:'BURE',pdf:LINK_F2},
+{c:'form34',g:'science',t:'📗 TIE Biology Form 3',d:'Kitabu Rasmi cha TIE • Genetics, Ecology',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'📗 TIE Biology Form 4',d:'Kitabu Rasmi cha TIE • Genetics, Ecology, Reproduction',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'science',t:'📘 TIE Chemistry Form 3',d:'Kitabu Rasmi cha TIE • Majaribio + Majibu',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'📘 TIE Chemistry Form 4',d:'Kitabu Rasmi cha TIE • Organic + Past Questions',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'science',t:'📙 TIE Physics Form 3',d:'Kitabu Rasmi cha TIE • Umeme, Magnet',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'📙 TIE Physics Form 4',d:'Kitabu Rasmi cha TIE • Radioactivity, Electronics',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'science',t:'📗 TIE Mathematics Form 3',d:'Kitabu Rasmi cha TIE • Mazoezi 200+',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'science',t:'📗 TIE Mathematics Form 4',d:'Kitabu Rasmi cha TIE • Trigonometry, Logarithm',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'📚 TIE Kiswahili Form 3',d:'Kitabu Rasmi cha TIE • Sarufi + Fasihi',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'arts',t:'📚 TIE Kiswahili Form 4',d:'Kitabu Rasmi cha TIE • Fasihi + Lugha • Tumbo Lisiloshiba',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'📚 TIE English Form 3',d:'Kitabu Rasmi cha TIE • Grammar + Essay',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'arts',t:'📚 TIE English Form 4',d:'Kitabu Rasmi cha TIE • Grammar + Essay + Comprehension',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'📚 TIE History Form 3',d:'Kitabu Rasmi cha TIE • Muhtasari kamili',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'arts',t:'📚 TIE History Form 4',d:'Kitabu Rasmi cha TIE • Uhuru, Muungano',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'📚 TIE Geography Form 3',d:'Kitabu Rasmi cha TIE • Ramani + Mazingira',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'arts',t:'📚 TIE Geography Form 4',d:'Kitabu Rasmi cha TIE • Ramani + Kilimo + Viwanda',p:'BURE',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'📚 TIE Civics Form 3',d:'Kitabu Rasmi cha TIE • Katiba, Haki',p:'BURE',pdf:LINK_F3},
+{c:'form34',g:'arts',t:'📚 TIE Civics Form 4',d:'Kitabu Rasmi cha TIE • Katiba, Haki, Demokrasia',p:'BURE',pdf:LINK_F4},
+];
+let tieFilt='all';
+function setTieFilter(f,btn){tieFilt=f; document.querySelectorAll('#tie .tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderTie();}
+function renderTie(){ const q=document.getElementById('searchTie').value.toLowerCase(); const g=document.getElementById('tieGrid'); g.innerHTML=''; tieBooks.filter(b=>(tieFilt==='all'||b.c===tieFilt||b.g===tieFilt)&& (b.t+b.d).toLowerCase().includes(q)).forEach(b=>{ g.innerHTML+=`<div class="tie-card"><span class="tie-badge">🏛️ TIE OFFICIAL</span><h3>${b.t}</h3><p>${b.d}</p><p class="price">${b.p}</p><button onclick="openBook('${b.pdf}','${encodeURIComponent(b.t)}')">📖 Soma Hapa →</button></div>`; }); if(!g.innerHTML) g.innerHTML='<p style="text-align:center;padding:20px">Hakuna kitabu. Jaribu neno lingine.</p>'; }
+const freeBooks=[
+{c:'form12',g:'science',t:'🎁 J Maestro - Siri ya Biology Form 1',d:'Nimeandika mwenyewe • Uhai, Seli, Mimea • Lugha rahisi • Picha 30+',p:'BURE 100%',pdf:LINK_F1},
+{c:'form12',g:'science',t:'🎁 J Maestro - Hisabati Form 1 Bila Hofu',d:'Nimeandika mwenyewe • Kuanzia zero • Mifano 80+',p:'BURE 100%',pdf:LINK_F1},
+{c:'form12',g:'science',t:'🎁 J Maestro - Chemistry Form 2 Bila Stress',d:'Nimeandika mwenyewe • Atom, Element • Maswali 40',p:'BURE 100%',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'🎁 J Maestro - Kiswahili Form 1: Insha ya A',d:'Nimeandika mwenyewe • Insha ya A • Template 3 • Mifano 10',p:'BURE 100%',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'🎁 J Maestro - English Form 2: Speak Like A Star',d:'Nimeandika mwenyewe • Grammar rahisi • Maneno 200',p:'BURE 100%',pdf:LINK_F2},
+{c:'form12',g:'arts',t:'🎁 J Maestro - History Form 2: Hadithi za Tanzania',d:'Nimeandika mwenyewe • Historia kama hadithi • Maswali 30',p:'BURE 100%',pdf:LINK_F2},
+{c:'form12',g:'science',t:'🎁 J Maestro - Physics Form 1: Fizikia ni Mchezo',d:'Nimeandika mwenyewe • Force, Mwendo • Mazoezi 30',p:'BURE 100%',pdf:LINK_F1},
+{c:'form12',g:'arts',t:'🎁 J Maestro - Geography Form 1: Dunia Yetu',d:'Nimeandika mwenyewe • Ramani, Hali ya Hewa • Mazoezi 25',p:'BURE 100%',pdf:LINK_F1},
+{c:'form34',g:'science',t:'🎁 J Maestro - Biology Form 4: Genetics Rahisi',d:'Nimeandika mwenyewe • Punnett Square • NECTA 2020-2024',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'science',t:'🎁 J Maestro - Chemistry Form 4: Organic Bila Kulia',d:'Nimeandika mwenyewe • Organic • Mifano 50',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'science',t:'🎁 J Maestro - Hisabati Form 4: A Lazima!',d:'Nimeandika mwenyewe • Trigonometry, Logarithm • Mifano 100+',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'science',t:'🎁 J Maestro - Physics Form 4: Umeme na Radioactivity',d:'Nimeandika mwenyewe • Circuit, Radioactivity • NECTA Questions',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'🎁 J Maestro - Kiswahili Form 4: Fasihi - Tumbo Lisiloshiba',d:'Nimeandika mwenyewe • Muhtasari kamili • Wahusika wote • Maswali 40',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'🎁 J Maestro - English Form 4: Essay ya A',d:'Nimeandika mwenyewe • Essay 5 zilizopata A • Template',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'🎁 J Maestro - History Form 4: Nyerere na Uhuru',d:'Nimeandika mwenyewe • Uhuru 1961, Muungano 1964',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'🎁 J Maestro - Geography Form 4: Tanzania Yetu',d:'Nimeandika mwenyewe • Kilimo, Viwanda, Utalii • Ramani 20',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'🎁 J Maestro - Civics Form 4: Katiba na Demokrasia',d:'Nimeandika mwenyewe • Katiba rahisi • Haki, Wajibu',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'science',t:'🎁 J Maestro - Biology Form 3: Mfumo wa Mwili',d:'Nimeandika mwenyewe • Mfumo wa damu, kupumua • Maswali 30',p:'BURE 100%',pdf:LINK_F3},
+{c:'form34',g:'arts',t:'🎁 J Maestro - Book Keeping Form 4: Hesabu za Biashara',d:'Nimeandika mwenyewe • Journal, Ledger • Maswali 25',p:'BURE 100%',pdf:LINK_F4},
+{c:'form34',g:'arts',t:'🎁 J Maestro - Commerce Form 4: Biashara Rahisi',d:'Nimeandika mwenyewe • Biashara, Benki, Bima • Maswali 30',p:'BURE 100%',pdf:LINK_F4},
+];
+let freeFilt='all';
+function setFreeFilter(f,btn){freeFilt=f; document.querySelectorAll('#freebooks .tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderFree();}
+function renderFree(){ const q=document.getElementById('searchFree').value.toLowerCase(); const g=document.getElementById('freeGrid'); g.innerHTML=''; freeBooks.filter(b=>(freeFilt==='all'||b.c===freeFilt||b.g===freeFilt)&& (b.t+b.d).toLowerCase().includes(q)).forEach(b=>{ g.innerHTML+=`<div class="free-card"><span class="free-badge">🎁 BURE 100% - Na J Maestro</span><h3>${b.t}</h3><p>${b.d}</p><p class="price">${b.p}</p><button onclick="openBook('${b.pdf}','${encodeURIComponent(b.t)}')">📖 Soma Hapa →</button></div>`; }); if(!g.innerHTML) g.innerHTML='<p style="text-align:center;padding:20px">Hakuna kitabu. Jaribu neno lingine.</p>'; }
+const pastPapers=[
+{c:'form4',y:'2025',src:'necta',t:'📝 NECTA CSEE 2025 - Biology Form 4',d:'NECTA Rasmi • Maswali + Marking Scheme',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'necta',t:'📝 NECTA CSEE 2025 - Chemistry Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'necta',t:'📝 NECTA CSEE 2025 - Hisabati Form 4',d:'NECTA Rasmi • Maswali + Marking Scheme',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'necta',t:'📝 NECTA CSEE 2025 - Kiswahili Form 4',d:'NECTA Rasmi • Fasihi + Lugha',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - Biology Form 4',d:'NECTA Rasmi • Maswali + Marking Scheme',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - Chemistry Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - Physics Form 4',d:'NECTA Rasmi • Maswali + Marking Scheme',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - Hisabati Form 4',d:'NECTA Rasmi • Maswali + Majibu kamili',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - English Form 4',d:'NECTA Rasmi • Grammar + Essay',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - History Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - Geography Form 4',d:'NECTA Rasmi • Ramani + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'necta',t:'📝 NECTA CSEE 2024 - Civics Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'necta',t:'📝 NECTA CSEE 2023 - Biology Form 4',d:'NECTA Rasmi • Maswali + Marking Scheme',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'necta',t:'📝 NECTA CSEE 2023 - Chemistry Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'necta',t:'📝 NECTA CSEE 2023 - Hisabati Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'necta',t:'📝 NECTA CSEE 2023 - Kiswahili Form 4',d:'NECTA Rasmi • Fasihi + Lugha',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2022',src:'necta',t:'📝 NECTA CSEE 2022 - Biology Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2022',src:'necta',t:'📝 NECTA CSEE 2022 - Hisabati Form 4',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2021',src:'necta',t:'📝 NECTA CSEE 2021 - Biology + Chemistry',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2020',src:'necta',t:'📝 NECTA CSEE 2020 - Hisabati + Physics',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2019',src:'necta',t:'📝 NECTA CSEE 2019 - Biology + Kiswahili',d:'NECTA Rasmi • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 Feza Boys Mock 2025 - Biology Form 4',d:'Feza Boys • Mock kali kama NECTA • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 Feza Boys Mock 2025 - Chemistry Form 4',d:'Feza Boys • Mock 2025 • Maswali + Marking Scheme',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 Feza Boys Mock 2025 - Hisabati Form 4',d:'Feza Boys • Hisabati kali • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 St Mary\'s Mazinde Mock 2025 - Biology',d:'St Mary\'s Mazinde • Mock 2025 • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 St Mary\'s Mazinde Mock 2025 - Chemistry',d:'St Mary\'s • Chemistry Mock • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 Ilboru High School Mock 2025 - Physics',d:'Ilboru (Arusha) • Physics Mock • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 Ilboru High School Mock 2025 - Biology',d:'Ilboru • Biology Mock • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏫 Kibaha Secondary Mock 2025 - Hisabati',d:'Kibaha • Hisabati Mock • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Marian Girls Mock 2024 - Biology',d:'Marian Girls • Biology Mock • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Marian Girls Mock 2024 - Chemistry',d:'Marian Girls • Chemistry Mock • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Canossa Mock 2024 - Kiswahili Form 4',d:'Canossa • Kiswahili Mock • Fasihi + Lugha',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Canossa Mock 2024 - English Form 4',d:'Canossa • English Mock • Grammar + Essay',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Dar es Salaam Region Mock 2024 - Biology',d:'Dar Mock • Shule zote za Dar • Biology • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Dar es Salaam Region Mock 2024 - Hisabati',d:'Dar Mock • Hisabati • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Arusha Region Mock 2024 - Chemistry',d:'Arusha Mock • Chemistry • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Kilimanjaro Region Mock 2024 - Physics',d:'Kilimanjaro Mock • Physics • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏫 Mwanza Region Mock 2024 - Biology',d:'Mwanza Mock • Biology • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'mock',t:'🏫 Tanga Region Mock 2023 - Chemistry',d:'Tanga Mock • Chemistry • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'mock',t:'🏫 Mbeya Region Mock 2023 - Hisabati',d:'Mbeya Mock • Hisabati • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2023',src:'mock',t:'🏫 Dodoma Region Mock 2023 - Biology',d:'Dodoma Mock • Biology • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form12',y:'2024',src:'necta',t:'📝 NECTA Form 2 - 2024 - Science',d:'NECTA Form 2 • Maswali + Majibu',p:'BURE',pdf:LINK_F2},
+{c:'form12',y:'2024',src:'necta',t:'📝 NECTA Form 2 - 2024 - Hisabati',d:'NECTA Form 2 • Maswali + Majibu',p:'BURE',pdf:LINK_F2},
+{c:'form12',y:'2024',src:'mock',t:'🏫 Feza Boys Terminal 2024 - Form 2 Science',d:'Feza • Terminal Exam • Form 2 • Maswali + Majibu',p:'BURE',pdf:LINK_F2},
+{c:'form12',y:'2024',src:'mock',t:'🏫 St Mary\'s Terminal 2024 - Form 1 Biology',d:'St Mary\'s • Form 1 • Biology • Maswali + Majibu',p:'BURE',pdf:LINK_F1},
+{c:'form12',y:'2023',src:'mock',t:'🏫 Ilboru Terminal 2023 - Form 2 Chemistry',d:'Ilboru • Form 2 • Chemistry • Maswali + Majibu',p:'BURE',pdf:LINK_F2},
+{c:'form12',y:'2023',src:'mock',t:'🏫 Kibaha Terminal 2023 - Form 1 Hisabati',d:'Kibaha • Form 1 • Hisabati • Maswali + Majibu',p:'BURE',pdf:LINK_F1},
+{c:'form4',y:'2024',src:'mock',t:'🏛️ TIE Sample Paper 2024 - Biology Form 4',d:'TIE • Sample Paper • Kama NECTA • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2024',src:'mock',t:'🏛️ TIE Sample Paper 2024 - Chemistry Form 4',d:'TIE • Sample Paper • Maswali + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏛️ JMaestro Special Mock 2025 - Biology Form 4',d:'Nimetengeneza mimi • Mock kali kama NECTA • Maswali 50 + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏛️ JMaestro Special Mock 2025 - Hisabati Form 4',d:'Nimetengeneza mimi • Hisabati Mock • Maswali 30 + Majibu',p:'BURE',pdf:LINK_F4},
+{c:'form4',y:'2025',src:'mock',t:'🏛️ JMaestro Special Mock 2025 - Kiswahili Form 4',d:'Nimetengeneza mimi • Kiswahili Mock • Fasihi + Lugha',p:'BURE',pdf:LINK_F4},
+];
+let ppFilt='all';
+function setPPFilter(f,btn){ppFilt=f; document.querySelectorAll('#pastpapers .tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderPP();}
+function renderPP(){ const q=document.getElementById('searchPP').value.toLowerCase(); const g=document.getElementById('ppGrid'); g.innerHTML=''; pastPapers.filter(b=>(ppFilt==='all'||b.c===ppFilt||b.y===ppFilt||b.src===ppFilt)&& (b.t+b.d).toLowerCase().includes(q)).forEach(b=>{ let badge=b.src==='necta'?'🏛️ NECTA':'🏫 MOCK / SHULE'; g.innerHTML+=`<div class="pp-card"><span class="pp-badge">${badge} • ${b.y}</span><h3>${b.t}</h3><p>${b.d}</p><p class="price">${b.p}</p><button onclick="openBook('${b.pdf}','${encodeURIComponent(b.t)}')">📖 Soma Hapa →</button></div>`; }); if(!g.innerHTML) g.innerHTML='<p style="text-align:center;padding:20px">Hakuna Paper. Jaribu neno lingine.</p>'; }
+const mafunzoData=[
+{cat:'kusoma',tag:'📖 SOMO 1 - KUSOMA',title:'Somo 1: Siri ya Kusoma Smart - Sio Kusoma Sana!',body:'Wanafunzi wanaopata A hawasomi masaa 10. Wanasoma SMART. Soma dakika 25 pumzika 5, andika unachosoma, fundisha mwenzako.',time:'Dakika 10 • BURE',p:'BURE',pdf:LINK_F1},
+{cat:'ratiba',tag:'⏰ SOMO 2 - RATIBA',title:'Somo 2: Tengeneza Ratiba Inayofanya Kazi',body:'Bila ratiba, utashindwa. Asubuhi soma somo gumu, mchana fanya homework, jioni rudia ulichojifunza leo. Jumamosi - Past Paper 1.',time:'Dakika 12 • BURE',p:'BURE',pdf:LINK_F1},
+{cat:'kusoma',tag:'📖 SOMO 3 - KUMBUKA',title:'Somo 3: Jinsi ya Kukumbuka Kila Ulichosoma',body:'Rudia baada ya siku 1, siku 3, siku 7. Tumia picha na hadithi. Jibu maswali bila kuangalia kitabu. Lala vizuri!',time:'Dakika 15 • BURE',p:'BURE',pdf:LINK_F2},
+{cat:'akili',tag:'🧠 SOMO 4 - AKILI',title:'Somo 4: Mbinu 5 za Kujibu Swali Ngumu Bila Kuogopa',body:'Soma swali mara 2, piga mstari neno muhimu, andika unachokijua, jaribu kujibu, kama ngumu ruka urudi baadaye.',time:'Dakika 12 • BURE',p:'BURE',pdf:LINK_F2},
+{cat:'mtihani',tag:'📝 SOMO 5 - MTIHANI',title:'Somo 5: Mbinu za Kujibu Mtihani wa NECTA na Kupata A',body:'Soma swali mara 2, anza na rahisi, panga muda, kwenye essay andika utangulizi, hoja 3, hitimisho.',time:'Dakika 15 • BURE',p:'BURE',pdf:LINK_F4},
+{cat:'maisha',tag:'❤️ SOMO 6 - MAISHA',title:'Somo 6: Motisha - Usiache Kusoma Hata Kama Ni Ngumu!',body:'Kumbuka kwa nini unasoma. Pumzika dakika 10, usiache kabisa. Soma kidogo - hata ukurasa 1 ni bora kuliko sifuri.',time:'Dakika 10 • BURE',p:'BURE',pdf:LINK_F4},
+{cat:'ratiba',tag:'⏰ SOMO 7 - RATIBA',title:'Somo 7: Ratiba ya Siku ya Mtihani - Nini cha Kufanya?',body:'Usiku kabla lala mapema, andaa kalamu, ruler. Asubuhi kula vizuri, usisome kitu kipya. Chumbani pumua, anza na rahisi.',time:'Dakika 8 • BURE',p:'BURE',pdf:LINK_F4},
+{cat:'kusoma',tag:'📖 SOMO 8 - KUSOMA',title:'Somo 8: Jinsi ya Kusoma Biology na Chemistry Bila Kukariri',body:'Chora picha, tumia mifano ya maisha, fanya majaribio madogo, fundisha mwenzako. Ukielewa, hutaisahau!',time:'Dakika 14 • BURE',p:'BURE',pdf:LINK_F3},
+{cat:'kusoma',tag:'📖 SOMO 9 - KUSOMA',title:'Somo 9: Jinsi ya Kushinda Hisabati - Hata Kama Unaiogopa!',body:'Fanya mazoezi 5 kila siku. Uki-kosea, angalia ulikosea wapi. Andika formula kwenye karatasi moja.',time:'Dakika 13 • BURE',p:'BURE',pdf:LINK_F4},
+{cat:'akili',tag:'🧠 SOMO 10 - AKILI',title:'Somo 10: Jinsi ya Kuacha Simu na Ku-focus Kusoma',body:'Weka simu chumba kingine, zima data dakika 25, tumia Pomodoro - dakika 25 soma, dakika 5 ndio angalia simu.',time:'Dakika 9 • BURE',p:'BURE',pdf:LINK_F4},
+{cat:'maisha',tag:'❤️ SOMO 11 - MAISHA',title:'Somo 11: Acha Kulinganisha na Wengine',body:'Jilinganishe na wewe wa jana. Kila siku boresha kidogo - 1% kila siku = 365% kwa mwaka!',time:'Dakika 10 • BURE',p:'BURE',pdf:LINK_F4},
+{cat:'mtihani',tag:'📝 SOMO 12 - MTIHANI',title:'Somo 12: Jinsi ya Kuandika Essay / Insha ya A - Template Kamili!',body:'UTANGULIZI sentensi 3, MWILI hoja 3, HITIMISHO sentensi 2. Tumia lugha nzuri, andika vizuri.',time:'Dakika 12 • BURE',p:'BURE',pdf:LINK_F4},
+];
+let mafunzoFilt='all';
+function setMafunzoFilter(f,btn){mafunzoFilt=f; document.querySelectorAll('#mafunzo .tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderMafunzo();}
+function renderMafunzo(){ const q=document.getElementById('searchMafunzo').value.toLowerCase(); const g=document.getElementById('mafunzoGrid'); g.innerHTML=''; mafunzoData.filter(m=>(mafunzoFilt==='all'||m.cat===mafunzoFilt)&&(m.title+m.body).toLowerCase().includes(q)).forEach((m,i)=>{ g.innerHTML+=`<div class="mafunzo-card"><span class="maf-badge">${m.tag}</span><h3>${m.title}</h3><p>${m.body}</p><p style="font-size:13px;color:#64748b">⏱️ ${m.time} • BURE</p><button onclick="openBook('${m.pdf}','${encodeURIComponent(m.title)}')">🎓 Soma Mafunzo Haya →</button></div>`; }); if(!g.innerHTML) g.innerHTML='<p style="text-align:center;padding:20px">Hakuna Mafunzo. Jaribu neno lingine.</p>'; }
+function toggleChat(){ let b=document.getElementById('chatBox'); b.style.display=b.style.display==='block'?'none':'block'; }
+function askBot(q){ sendBotMsg(q); }
+function sendChat(){ let inp=document.getElementById('chatInput'); if(!inp.value.trim()) return; sendBotMsg(inp.value); inp.value=''; }
+function getSmartAnswer(text){
+  let t=text.toLowerCase().trim();
+  let m=t.match(/(\d+)\s*([\+\-\*x\/÷])\s*(\d+)/);
+  if(m && (t.includes('+')||t.includes('-')||t.includes('x')||t.includes('*')||t.includes('/')||t.includes('ngapi'))){ let a=parseFloat(m[1]),op=m[2],b=parseFloat(m[3]),ans=0; if(op=='+')ans=a+b; if(op=='-')ans=a-b; if(op=='x'||op=='*')ans=a*b; if(op=='/'||op=='÷')ans=a/b; return `🧮 ${a} ${op} ${b} = <b>${ans}</b>`; }
+  if(t.includes('bure')||t.includes('vitabu')) return `🎁 Vitabu vya BURE viko hapa! Bonyeza Soma Hapa - kitabu kinafunguka!`;
+  if(t.includes('past')||t.includes('paper')||t.includes('necta')||t.includes('mock')) return `🎁 Past Papers ZOTE ni BURE! Kutoka NECTA, Feza, St Mary's, Ilboru na zaidi!`;
+  if(t.includes('mafunzo')||t.includes('smart')) return `🎓 Mafunzo ya Kusoma Smart yako sehemu ya MAFUNZO! Masomo 12 yote ni BURE!`;
+  if(t.includes('photosynthesis')) return `🌱 Photosynthesis: Mimea hutengeneza chakula kwa mwanga + maji + CO2 = Glucose + Oksijeni.`;
+  if(t.includes('mji mkuu')){ if(t.includes('kenya')) return `🌍 Mji Mkuu wa Kenya ni Nairobi.`; if(t.includes('tanzania')) return `🌍 Mji Mkuu wa Tanzania ni Dodoma.`; return `🌍 Uliza mji mkuu wa nchi gani?`; }
+  if(t.includes('nyerere')) return `🇹🇿 Mwalimu Julius Nyerere ndiye Rais wa kwanza wa Tanzania (1961-1985).`;
+  if(t.includes('kupata a')||t.includes('pata a')) return `💡 Siri ya Kupata A: Soma Vitabu BURE kila siku, Fuata Mafunzo, Jibu Past Papers, Andika unachosoma, Lala masaa 7!`;
+  if(t.includes('mambo')||t.includes('habari')||t.includes('hello')) return `Mambo poa! 😁 Karibu JMaestro Elimu! Kila kitu hapa ni BURE! Uliza chochote!`;
+  if(t.includes('whatsapp')||t.includes('maestro')||t.includes('contact')||t.includes('wasiliana')) return `💬 Ongea na J Maestro: WhatsApp <b>0612 769 612</b> au Email <b>jmaestroelimu@gmail.com</b> - Nenda sehemu ya Contact hapo chini!`;
+  if(t.includes('privacy')||t.includes('faragha')||t.includes('policy')) return `🔒 Privacy Policy yetu iko sehemu ya Privacy hapo chini - tunaheshimu faragha yako 100%! Hatukusanyi taarifa binafsi bila ridhaa yako.`;
+  return `🤔 Swali zuri! Jaribu: "Photosynthesis ni nini?" au "12 x 8 ni ngapi?" au "Mji mkuu wa Kenya ni?"`;
+}
+function sendBotMsg(text){ let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="chat-msg me">👤 ${text}</div>`; body.innerHTML+=`<div class="chat-typing" id="typing">🤖 JMaestro Bot anaandika...</div>`; body.scrollTop=body.scrollHeight; let reply=getSmartAnswer(text); setTimeout(()=>{ let tp=document.getElementById('typing'); if(tp) tp.remove(); body.innerHTML+=`<div class="chat-msg">🤖 ${reply}</div>`; body.scrollTop=body.scrollHeight; },700); }
+document.getElementById('chatInput').addEventListener('keypress',function(e){ if(e.key==='Enter') sendChat(); });
+const tips=[
+{cat:'kusoma',color:'',tag:'📖 JINSI YA KUSOMA',title:'Soma Dakika 25, Pumzika 5 - Pomodoro',body:'Usisome masaa 3 mfululizo. Soma 25 min, pumzika 5 min, rudia. Ubongo hukumbuka zaidi ukipumzika.'},
+{cat:'kusoma',color:'green',tag:'📖 JINSI YA KUSOMA',title:'Andika Unachosoma - Usisome Kwa Macho Tu',body:'Ukisoma kwa kuandika, unakumbuka 80%. Ukisoma kwa macho tu, unakumbuka 20% tu.'},
+{cat:'kusoma',color:'green',tag:'📖 JINSI YA KUSOMA',title:'Soma Asubuhi - Ubongo Uko Fresh!',body:'Asubuhi ubongo uko fresh zaidi. Soma somo gumu kama Hisabati au Biology asubuhi.'},
+{cat:'kusoma',color:'',tag:'📖 JINSI YA KUSOMA',title:'Tumia Past Papers Kujipima!',body:'Kila wiki jibu Past Paper 1! Kusoma bila kujibu maswali ni kama kujifunza kuogelea bila kuingia majini.'},
+{cat:'mtihani',color:'blue',tag:'📝 MTIHANI',title:'Jibu Swali Rahisi Kwanza!',body:'Kwenye mtihani, usikwame swali moja. Anza na rahisi, ukimaliza ndio rudi kwa magumu.'},
+{cat:'mtihani',color:'blue',tag:'📝 MTIHANI',title:'Soma Swali Mara 2 Kabla ya Kujibu',body:'Wanafunzi wengi hupoteza alama kwa kukurupuka. Soma swali mara 2, piga mstari neno muhimu.'},
+{cat:'mtihani',color:'blue',tag:'📝 MTIHANI',title:'Panga Muda Wako!',body:'Kama mtihani una maswali 10 na dakika 120, kila swali dakika 12. Swali likikushinda, ruka!'},
+{cat:'akili',color:'purple',tag:'🧠 KUMBUKA',title:'Fundisha Mwenzako Ndio Ujue Kama Umeelewa',body:'Ukishindwa kumfundisha mwenzako, maana yake bado hujaelewa. Leo mfundishe rafiki yako kitu 1.'},
+{cat:'akili',color:'purple',tag:'🧠 KUMBUKA',title:'Lala Masaa 7 - Usikeshe!',body:'Kukesha usiku wa mtihani kunaharibu kumbukumbu. Lala mapema, amka mapema.'},
+{cat:'maisha',color:'green',tag:'❤️ MAISHA',title:'Acha Kulinganisha na Wengine',body:'Jilinganishe na wewe wa jana. Kila siku boresha kidogo. Ukiendelea hivi, A inakuja tu.'},
+{cat:'maisha',color:'',tag:'❤️ MAISHA',title:'Weka Simu Mbali Unaposoma',body:'Simu ndio adui namba 1 wa A. Weka simu chumba kingine unaposoma.'},
+{cat:'maisha',color:'green',tag:'❤️ MAISHA',title:'Kula Vizuri, Kunywa Maji, Fanya Mazoezi',body:'Afya bora = Ubongo bora = Alama bora! Kula matunda, kunywa maji mengi.'},
+];
+let tipFilt='all', savedTips=new Set();
+function setTipFilter(f,btn){ tipFilt=f; let btns=document.querySelectorAll('#tips .tabs button'); btns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderTips(); }
+function renderTips(){ const q=document.getElementById('searchTips').value.toLowerCase(); const g=document.getElementById('tipsGrid'); g.innerHTML=''; tips.filter(t=>(tipFilt==='all'||t.cat===tipFilt)&&(t.title+t.body).toLowerCase().includes(q)).forEach((t,i)=>{ g.innerHTML+=`<div class="tip-card ${t.color}"><span class="tag">${t.tag}</span><h3>${t.title}</h3><p>${t.body}</p><button onclick="saveTip(${i},this)">${savedTips.has(i)?'✅ Umesha-save':'🔖 Save Tip'}</button></div>`; }); if(!g.innerHTML) g.innerHTML='<p style="text-align:center;padding:20px">Hakuna Tip.</p>'; }
+function saveTip(i,btn){ savedTips.has(i)?savedTips.delete(i):savedTips.add(i); btn.innerText=savedTips.has(i)?'✅ Umesha-save':'🔖 Save Tip'; }
+const dailyTips=["Usisome masaa 3 mfululizo. Soma dakika 25, pumzika 5. Ubongo wako utakumbuka zaidi!","Leo andika muhtasari wa kila ulichosoma. Ukiandika, unakumbuka 80%!","Usilale bila kujibu swali 1 la Past Paper. Kila siku swali 1 = siku 30 maswali 30!","Weka simu mbali unaposoma. Notification moja = dakika 30 zimepotea!","Jifunze kufundisha: Leo mfundishe rafiki yako kitu 1. Ukimfundisha, wewe unajua zaidi!"];
+function newDailyTip(){ let r=dailyTips[Math.floor(Math.random()*dailyTips.length)]; document.getElementById('dailyTipText').innerText='"'+r+'"'; }
+let time=25*60, intv=null;
+function startT(){ if(intv) return; intv=setInterval(()=>{ time--; let m=Math.floor(time/60), s=time%60; document.getElementById('timer').innerText=`${m}:${s<10?'0'+s:s}`; if(time<=0){clearInterval(intv); intv=null; document.getElementById('tmsg').innerText='🎉 Hongera! Pumzika 5 min!'; } },1000); }
+function resetT(){ clearInterval(intv); intv=null; time=25*60; document.getElementById('timer').innerText='25:00'; }
+let qi=0, sc=0; const qs=[
+{q:'Sehemu ya seli inayobeba DNA ni?',o:['Nucleus','Mitochondria','Ribosome','Vacuole'],a:0},
+{q:'2x + 4 = 10, x ni?',o:['2','3','4','5'],a:1},
+{q:'Mji mkuu wa Tanzania ni?',o:['Dar es Salaam','Dodoma','Arusha','Mwanza'],a:1},
+{q:'Photosynthesis hutokea wapi?',o:['Kwenye majani - Chlorophyll','Kwenye mizizi','Kwenye ua','Kwenye shina'],a:0},
+{q:'Formula ya maji ni?',o:['CO2','H2O','NaCl','O2'],a:1},
+];
+function ansQ(b,ok){ if(ok){ sc++; document.getElementById('qRes').innerText='✅ Sahihi! Hongera!'; } else document.getElementById('qRes').innerText='❌ Sio sahihi. Jaribu tena!'; document.getElementById('score').innerText=sc; }
+function nextQ(){ qi=(qi+1)%qs.length; let q=qs[qi]; document.getElementById('qText').innerHTML=`<b>${qi+1}. ${q.q}</b>`; document.getElementById('qOpts').innerHTML=q.o.map((o,i)=>`<button onclick="ansQ(this,${i===q.a})">${String.fromCharCode(65+i)}) ${o}</button>`).join(''); document.getElementById('qRes').innerText=''; }
+renderNotes(); renderTips(); renderTie(); renderFree(); renderPP(); renderMafunzo();
+</script>
+</body>
+</html>
