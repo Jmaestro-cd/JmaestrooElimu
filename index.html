@@ -251,6 +251,7 @@ function sendContact(){
 
 renderNotes(); renderTie(); renderPP(); renderPro();
 </script><!-- Counter Mpya ya JmaestrooElimu - Inafanya kazi 100% -->
+<!-- Counter Mpya ya JmaestrooElimu - Inafanya kazi 100% -->
 <div style="text-align:center; margin:20px;">
   <span style="background:#6C5CE7; color:white; padding:12px 22px; border-radius:25px; font-weight:bold; font-size:17px; display:inline-block; box-shadow:0 4px 12px rgba(108,92,231,0.4);">
     👀 Wageni: <span id="wageni-count">...</span>
@@ -258,7 +259,7 @@ renderNotes(); renderTie(); renderPP(); renderPro();
 </div>
 
 <script>
-  fetch('https://api.countapi.xyz/hit/jmaestrooelimu/visits')
+  fetch('https://abacus.jasoncameron.dev/hit/jmaestrooelimu/visits')
   .then(res => res.json())
   .then(data => {
     document.getElementById('wageni-count').innerText = data.value.toLocaleString();
